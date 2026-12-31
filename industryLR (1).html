@@ -1,0 +1,139 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<style>
+  body {
+    background: url('https://thumbs.dreamstime.com/b/illustration-city-future-blue-white-green-colors-eco-smart-technologies-concept-futuristic-ai-generated-energy-354736942.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+</style>
+<h2 class="text-center mt-4">Air Quality Classification Using Logistic Regression</h2>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <table align="center">
+    <tr>
+      <td>
+        Enter the date (YYYY-MM-DD):
+
+      </td>
+      <td>
+        <input type="text" name="Date">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the city name(Moscow/Stockholm/Delhi/Beijing/Zurich/Vancouver):
+
+      </td>
+      <td>
+        <input type="text" name="City">
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Enter CO value:
+
+      </td>
+      <td>
+        <input type="text" name="CO">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter NO2 value:
+
+      </td>
+      <td>
+        <input type="text" name="NO2">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter SO2 value:
+      </td>
+      <td>
+        <input type="text" name="SO2">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter O3 value:
+      </td>
+      <td>
+        <input type="text" name="O3">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter PM2.5 value:
+      </td>
+      <td>
+        <input type="text" name="PM2.5">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter PM10 value:
+
+      </td>
+      <td>
+        <input type="text" name="PM10">
+      </td>
+    </tr>
+
+
+
+    <tr>
+      <td colspan="2">
+        <button type="submit" class="btn btn-primary" name="buttonadd">Predict</button>
+
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <b>Air type:</b> {{ result }}
+      </td>
+    </tr>
+
+
+
+    <tr>
+      <td>
+        <b>Model Accuracy:</b> {{ accuracy }} %
+      </td>
+    </tr>
+
+
+    <tr>
+      <td align="center">
+
+
+
+        <a href="{% url 'industrySVM' %}" class="btn btn-primary m-2">
+          Go To Next Algorithm
+        </a>
+        <a href="{% url 'index' %}" class="btn btn-dark m-2">
+          GO Back
+        </a>
+
+
+
+      </td>
+    </tr>
+
+
+
+  </table>
+</form>
+</body>
+{% endblock %}

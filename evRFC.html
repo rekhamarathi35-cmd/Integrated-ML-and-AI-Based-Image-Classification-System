@@ -1,0 +1,163 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<style>
+  body {    background: url('https://static.vecteezy.com/system/resources/previews/010/248/830/non_2x/ev-car-or-electric-vehicle-on-blue-background-vector.jpg') !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+</style>
+
+
+
+<h2 class="text-center mt-4">EV Battery Prediction Using Random Forest</h2>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <table align="center">
+    <tr>
+      <td>
+        Ënter the car model(Tesla Model 3:0,Ford Mustang Mach-E:1,Hyundai Ioniq 5:2,Wuling Air EV: 3, BYD Atto 3: 4)
+
+      </td>
+      <td>
+        <input type="text" name="Car_Model">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the type of the battery(LFP:1,NMC:0):
+      </td>
+      <td>
+        <input type="text" name="Battery_Type">
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Enter the battery capacity:
+      </td>
+      <td>
+        <input type="text" name="Battery_Capacity_kWh">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the Time since the vehicle was manufactured:
+
+      </td>
+      <td>
+        <input type="text" name="Vehicle_Age_Months">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the cumulative number of full charge-discharge cycles:
+      </td>
+      <td>
+        <input type="text" name="Total_Charging_Cycles">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the Average operating temperature of the battery:
+      </td>
+      <td>
+        <input type="text" name="Avg_Temperature_C">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the proportion of charging sessions done via DC Fast Charging (0.0 to 1.0):
+      </td>
+      <td>
+        <input type="text" name="Fast_Charge_Ratio">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the Average rate of energy discharge during driving:
+      </td>
+      <td>
+        <input type="text" name="Avg_Discharge_Rate_C">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the driving style(Conservative:0, Moderate:1,Aggressive:2):
+      </td>
+      <td>
+        <input type="text" name="Driving_Style">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Enter the internal impedance of the battery:
+      </td>
+      <td>
+        <input type="text" name="Internal_Resistance_Ohm">
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <button type="submit" class="btn btn-primary" name="buttonadd">Predict</button>
+
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <b>SoH Percentage:</b> {{ soh_percentage }} %
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <b>Battery Status:</b> {{ battery_status }}
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <b>Model Accuracy:</b> {{ accuracy }} %
+      </td>
+    </tr>
+
+    <tr>
+      <td align="center">
+
+
+
+        <a href="{% url 'evXGB' %}" class="btn btn-primary m-2">
+          Go To Next Algorithm
+        </a>
+        <a href="{% url 'index' %}" class="btn btn-dark m-2">
+          GO Back
+        </a>
+
+
+
+      </td>
+    </tr>
+
+
+
+
+
+  </table>
+</form>
+
+
+
+
+{% endblock %}

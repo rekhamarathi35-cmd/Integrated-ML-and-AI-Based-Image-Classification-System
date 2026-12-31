@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('https://img.freepik.com/free-vector/bokeh-bubbles-sun-flash-blue-background_1182-1746.jpg');
+      color: rgb(21, 14, 14);
+      font-family: Arial;
+    }
+
+    .btn-main {
+      padding: 15px 40px;
+      font-size: 20px;
+      border-radius: 10px;
+      color: white;
+      border: none;
+    }
+
+    /* 🔥 Custom Colors */
+    .btn-ev {
+      background: linear-gradient(45deg, #007bff, #00c6ff);
+    }
+
+    .btn-air {
+      background: linear-gradient(45deg, #28a745, #85e085);
+    }
+
+    .btn-ai {
+      background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    }
+
+    /* Hover effect */
+    .btn-main:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <div class="ms-auto">
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}
+
+  <!-- STEP 1: START -->
+  <div id="startPage" class="text-center mt-5">
+    <h1 class="mt-5">Integrated Machine Learning and AI-Based Prediction & Image Classification Systems</h1>
+
+    <button class="btn btn-info btn-main mt-3" onclick="enterSystem()">
+      Enter System
+    </button>
+  </div>
+
+  <!-- STEP 2: MODULE -->
+  <div id="modulePage" style="display:none;" class="text-center mt-5">
+
+    <h2>Choose Analysis Module</h2>
+
+    <!-- ✅ UPDATED BUTTON COLORS -->
+    <button class="btn btn-main btn-ev m-3" onclick="showEV()">
+      ⚡ EV Battery Health Prediction System
+    </button>
+
+    <button class="btn btn-main btn-air m-3" onclick="showAir()">
+      🌿 Air Quality Source Classification System
+    </button>
+
+    <button class="btn btn-main btn-ai m-3" onclick="showImage()">
+      🤖 AI Image Classification System
+    </button>
+
+    <a href="{% url 'index' %}" class="btn btn-primary m-2"> Back</a>
+  </div>
+
+  <!-- STEP 3: EV MODELS -->
+  <div id="evModels" style="display:none;" class="text-center mt-5">
+    <h2>EV Battery Health Prediction System </h2>
+
+    <a href="{% url 'evDTC' %}" class="btn btn-primary m-2">Predict Using DTC Algorithm</a>
+
+    <br><br>
+    <button onclick="goBack()" class="btn btn-secondary">Back</button>
+  </div>
+
+  <!-- STEP 3: AIR MODELS -->
+  <div id="airModels" style="display:none;" class="text-center mt-5">
+    <h2>Air Quality Prediction System</h2>
+
+    <a href="{% url 'industryKNN' %}" class="btn btn-primary m-2">Predict Using KNN Algorithm</a>
+
+    <br><br>
+    <button onclick="goBack()" class="btn btn-secondary">Back</button>
+  </div>
+
+  <!-- STEP 3: IMAGE MODELS -->
+  <div id="imageModels" style="display:none;" class="text-center mt-5">
+    <h2>AI-Powered Instrument Recognition System</h2>
+
+    <a href="{% url 'classification' %}" class="btn btn-primary m-2">Predict</a>
+
+    <br><br>
+    <button onclick="goBack()" class="btn btn-secondary">Back</button>
+  </div>
+
+  {% endblock %}
+
+  <!-- FOOTER -->
+  <footer class="text-center p-3 bg-dark text-white">
+    <p>@ 2026 Smart Monitoring System | Developed by Rekha Marathi</p>
+    <p>
+      <a href="https://www.linkedin.com/in/rekha-marathi-82b025366/" target="_blank"
+        style="color:#0dcaf0; text-decoration: none;">
+        LinkedIn Profile
+      </a>
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function enterSystem() {
+      document.getElementById("startPage").style.display = "none";
+      document.getElementById("modulePage").style.display = "block";
+    }
+
+    function showEV() {
+      document.getElementById("modulePage").style.display = "none";
+      document.getElementById("evModels").style.display = "block";
+    }
+
+    function showAir() {
+      document.getElementById("modulePage").style.display = "none";
+      document.getElementById("airModels").style.display = "block";
+    }
+
+    function showImage() {
+      document.getElementById("modulePage").style.display = "none";
+      document.getElementById("imageModels").style.display = "block";
+    }
+
+    function goBack() {
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>
